@@ -83,10 +83,9 @@ async def post_for_player(bot: Bot, links: Links, message: Message, head: str) -
 
 
 @dp.message(CommandStart(), F.chat.type == "private")
-async def on_start(message: Message, bot: Bot, links: Links) -> None:
-    """Greet the player; /start itself reaches the masters like any message, so they can reply and write first."""
+async def on_start(message: Message) -> None:
+    """Greet the player. /start is not posted to the masters topic: masters reply once the player writes something."""
     await retrying(lambda: message.answer(GREETING))
-    await post_for_player(bot, links, message, sender(message.from_user))
 
 
 @dp.message(F.chat.type == "private")
